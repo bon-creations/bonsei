@@ -595,7 +595,7 @@ function cmCompose(o0){
  // torso
  dr('jacket',o.jacket,o.jc,CX-tw/2,ty,tw);
  // front bag
- const fb={2:[CX+12,ty+4,56],3:[CX-46,by-12,64],4:[CX-40,by-4,42],5:[CX-36,by-10,72],7:[CX-42,by-12,76],8:[CX-40,by-12,54],9:[CX-38,by-14,52]};
+ const fb={2:[CX+12,ty+4,56],3:[CX-40-28,ty+th*0.72,56],4:[CX-40-20,ty+th*0.88,40],5:[CX-36,by-10,72],7:[CX-40-32,ty+th*0.78,64],8:[CX-40-25,ty+th*0.72,50],9:[CX-40-23,ty+th*0.74,46]};
  if(fb[o.bag]){ const [bx,byy,bwid]=fb[o.bag]; dr('bag',o.bag,o.gc,bx,byy,bwid); }
  // bandana (neck)
  if(o.acc===9) dr('acc',9,0,CX-28,ty-12,56);
