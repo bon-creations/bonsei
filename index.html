@@ -563,7 +563,7 @@ function cmCompose(o0){
  x.beginPath(); x.roundRect(CX-tw*0.26,CHIN-4,tw*0.52,by+16-(CHIN-4),9); x.fill(); x.stroke(); x.fillStyle='#3a3434'; x.fillRect(CX-tw*0.24,ty+th*0.5,tw*0.48,by+12-ty-th*0.5);
  x.fillStyle='#2a2626'; x.fillRect(CX-tw*0.2,ty+2,tw*0.4,Math.max(6,by-ty-2));
  // head
- const ey=ftop+fh*0.56, ee=sz('eyes',o.eyes); let ew=fw*0.56; let eh=ee[2]*ew/ee[1]; if(eh>fh*0.46){ ew*=fh*0.46/eh; eh=fh*0.46; }
+ const ey=ftop+fh*0.56, ee=sz('eyes',o.eyes); let ew=fw*0.78; let eh=ee[2]*ew/ee[1]; if(eh>fh*0.46){ ew*=fh*0.46/eh; eh=fh*0.46; }
  const brE=sz('brow',o.brow); let brw=Math.min(fw*0.62,brE[1]*0.3); let brh=brE[2]*brw/brE[1]; if(brh>fh*0.22){ brw*=fh*0.22/brh; brh=fh*0.22; }
  dr('hair',o.hair,o.hc,hx,hy,hw);
  { // まゆげは かみの 下(はだの ぶぶん だけに 見える)
