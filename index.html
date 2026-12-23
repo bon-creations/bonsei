@@ -883,13 +883,13 @@ async function tumble(d){
 function payroll(months){
  const yrs=months/12, st=S.stage; let inc=0, exp=0;
  if(st===3) inc=0;
- else if(st===4||st===5) inc=(S.job?S.job.sal:200)*M*yrs*(st===5?1.15:1)*0.85;
+ else if(st===4||st===5) inc=(S.job?S.job.sal:200)*M*yrs*(st===5?1.1:1)*0.8;
  else if(st===6) inc=150*M*yrs;
  if(st>=4){
-  exp+=(st===6?70:90)*M*yrs;
-  if(S.house==='own'&&S.loan>0){const p=Math.min(S.loan,100*M*yrs);S.loan-=p;exp+=p;} else if(S.house!=='own') exp+=60*M*yrs;
+  exp+=(st===6?80:60+0.3*(S.job?S.job.sal:200))*M*yrs;
+  if(S.house==='own'&&S.loan>0){const p=Math.min(S.loan,100*M*yrs);S.loan-=p;exp+=p;} else if(S.house!=='own') exp+=70*M*yrs;
   exp+=INS[S.ins].cost*M*yrs;
-  if(st<=5) exp+=S.kids*20*M*yrs;
+  if(st<=5) exp+=S.kids*60*M*yrs;
  }
  const net=Math.round(inc-exp);
  const out=[];
@@ -1106,7 +1106,7 @@ async function onStart(i){
   S.job=JOBS[idx]; addLog('しごと：'+S.job.n);
   const ii=await choose({tag:'ほけん',title:'ほけんに はいる？',text:'びょういんや トラブルに そなえる ほけん。ぜいきんと ねんきんは じどうで ひかれるよ。',options:INS.map(x=>({l:x.n,sub:x.sub}))});
   S.ins=ii; addLog('ほけん：'+INS[ii].n);
-  const hi=await choose({tag:'すまい',title:'おうちを どうする？',text:'ローンで おうちを かうか、ちんたいで くらすか。(ローンは まいとし 100まんボン ずつ かえす)',options:[{l:'ローンで おうちを かう',sub:'1800まんボン / こうふくど↑ ストレス↑'},{l:'ちんたいで くらす',sub:'まいとし 60まんボン / きがるに ひっこせる',sec:true}]});
+  const hi=await choose({tag:'すまい',title:'おうちを どうする？',text:'ローンで おうちを かうか、ちんたいで くらすか。(ローンは まいとし 100まんボン ずつ かえす)',options:[{l:'ローンで おうちを かう',sub:'1800まんボン / こうふくど↑ ストレス↑'},{l:'ちんたいで くらす',sub:'まいとし 70まんボン / きがるに ひっこせる',sec:true}]});
   if(hi===0){S.house='own';S.loan=1800*M;change('happy',10);change('stress',5);addLog('ローンで おうちを かった');} else {S.house='rent';addLog('ちんたいで くらす');}
  }
  save();
