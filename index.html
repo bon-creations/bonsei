@@ -693,7 +693,7 @@ function recLoad(){try{return Object.assign({lives:[],titles:{},ends:{}},JSON.pa
 function recSave(r){try{localStorage.setItem(RK,JSON.stringify(r));}catch(e){}}
 function ageText(m){const y=Math.floor(m/12),r=Math.floor(m%12);return y+'さい'+(y<6?r+'かげつ':'');}
 function rank(v){return v>=30?'しんゆう':v>=12?'ともだち':v>=1?'しりあい':'まだ あってない';}
-function fmt(v){const a=Math.abs(v);if(a>=10000){const w=Math.round(a/1000)/10;return (v<0?'-':'')+w+'まんボン';}return v+'ボン';}
+function fmt(v){const a=Math.abs(v);if(a>=10000){const w=a>=100000?Math.round(a/10000):Math.round(a/1000)/10;return (v<0?'-':'')+w+'まんボン';}return v+'ボン';}
 
 /* ---------- 数値の変化(性格の効果つき) ---------- */
 function mult(stat,delta){
