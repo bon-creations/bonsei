@@ -1042,7 +1042,7 @@ async function shopTile(pay){
 async function loveTile(pay){
  if(S.stage<3){ const ev=pickEvent('event'); return playEvent(ev,'event',pay); }
  const P=S.partner;
- const cand=Object.keys(BON).filter(k=>(S.like[k]||0)>=20&&!S.rej[k]);
+ const cand=Object.keys(BON).filter(k=>k!=='hyoe'&&(S.like[k]||0)>=20&&!S.rej[k]); /* ひょえボンは ずっと ちびボン期(こいバナの あいてには ならない) */
  const tag=LABEL.love;
  if(P&&P.married){
   return playEvent({t:'ふうふの じかん',x:P.n+'と ゆっくり おちゃを のむ。なんでもない じかんが いちばん しあわせ。',d:{happy:6,stress:-5},bon:P.bon||null,like:P.bon?2:0},'love',pay);
